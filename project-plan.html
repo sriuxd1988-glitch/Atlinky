@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atlinky: Project Plan</title>
+    <style>
+      :root {
+        --bg: #f7f8fb;
+        --surface: #ffffff;
+        --text: #1d2233;
+        --muted: #5b6275;
+        --border: #e2e5ee;
+        --accent: #2f6bff;
+        --accent-soft: #e8efff;
+        --ok: #1f9d55;
+        --warn: #c27a00;
+        --code-bg: #f0f2f7;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0f1220;
+          --surface: #171b2c;
+          --text: #e8ebf5;
+          --muted: #9aa3b8;
+          --border: #2a3047;
+          --accent: #6e95ff;
+          --accent-soft: #1f2a4d;
+          --ok: #3fc97a;
+          --warn: #e0a64a;
+          --code-bg: #1f2439;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0f1220;
+        --surface: #171b2c;
+        --text: #e8ebf5;
+        --muted: #9aa3b8;
+        --border: #2a3047;
+        --accent: #6e95ff;
+        --accent-soft: #1f2a4d;
+        --ok: #3fc97a;
+        --warn: #e0a64a;
+        --code-bg: #1f2439;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      header.hero {
+        background: linear-gradient(135deg, #2f6bff 0%, #7b5cff 100%);
+        color: #fff;
+        padding: 48px 0 40px;
+      }
+      header.hero h1 {
+        margin: 0 0 8px;
+        font-size: clamp(28px, 5vw, 40px);
+      }
+      header.hero p {
+        margin: 0;
+        opacity: 0.92;
+        max-width: 720px;
+      }
+      .meta {
+        margin-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pill {
+        background: rgba(255, 255, 255, 0.18);
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 14px;
+      }
+      nav.toc {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      nav.toc .wrap {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+      nav.toc a {
+        color: var(--muted);
+        text-decoration: none;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+      nav.toc a:hover {
+        color: var(--accent);
+      }
+      main section {
+        padding: 32px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      main section:last-child {
+        border-bottom: none;
+      }
+      h2 {
+        font-size: 26px;
+        margin: 0 0 6px;
+      }
+      h3 {
+        font-size: 19px;
+        margin: 24px 0 8px;
+      }
+      .lead {
+        color: var(--muted);
+        margin: 0 0 18px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+      .grid {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      }
+      .card h4 {
+        margin: 0 0 6px;
+        font-size: 17px;
+      }
+      .card p,
+      .card li {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      li {
+        margin-bottom: 4px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        background: var(--accent-soft);
+        font-weight: 600;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .tag.later {
+        background: var(--code-bg);
+        color: var(--muted);
+      }
+      .tag.done-ok {
+        color: var(--ok);
+        background: transparent;
+        border: 1px solid var(--ok);
+      }
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 10px 0;
+      }
+      .flow span {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      .flow i {
+        color: var(--accent);
+        font-style: normal;
+        font-weight: 700;
+      }
+      .phase {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        gap: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+      .phase .num {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: var(--accent);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+      }
+      .phase h4 {
+        margin: 2px 0 6px;
+        font-size: 17px;
+      }
+      .phase p {
+        margin: 4px 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .done {
+        color: var(--ok);
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .note {
+        border-left: 4px solid var(--warn);
+        background: var(--surface);
+        padding: 12px 16px;
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      code {
+        background: var(--code-bg);
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+      footer {
+        padding: 24px 0 40px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      @media (max-width: 600px) {
+        .phase {
+          grid-template-columns: 1fr;
+        }
+        .phase .num {
+          width: 40px;
+          height: 40px;
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <h1>Atlinky: Project Plan</h1>
+        <p>
+          A link shortener with QR codes, click analytics, free and paid plans, and an admin
+          dashboard. Inspired by bitly.com's features and UX, with its own brand.
+        </p>
+        <div class="meta">
+          <span class="pill">Version 1.0</span>
+          <span class="pill">Core MVP first</span>
+          <span class="pill">Next.js + NestJS + PostgreSQL + Redis</span>
+          <span class="pill">Deploy: Hostinger VPS + Coolify</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc">
+      <div class="wrap">
+        <a href="#vision">Vision</a>
+        <a href="#personas">Personas</a>
+        <a href="#features">Features</a>
+        <a href="#ux">UX &amp; flows</a>
+        <a href="#surfaces">Surfaces</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#data">Data model</a>
+        <a href="#phases">Phases</a>
+        <a href="#approach">Build approach</a>
+        <a href="#risks">Risks</a>
+        <a href="#acceptance">Acceptance</a>
+        <a href="#glossary">Glossary</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <section id="vision">
+        <h2>1. Vision and scope</h2>
+        <p class="lead">
+          Give people short, memorable links they can track, and give businesses a way to manage
+          campaigns from one place.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h4>Problem</h4>
+            <p>
+              Long URLs are hard to share, hard to track, and look untrustworthy. Teams need to know
+              which links get clicks.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Goal of Phase 1 (MVP)</h4>
+            <p>
+              Shorten links, generate QR codes, track clicks, and offer free and paid plans, with an
+              admin view to moderate the platform.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Brand</h4>
+            <p>
+              Name: <strong>Atlinky</strong>. Its own logo, colours and copy. We copy Bitly's
+              feature set and UX patterns, not its name, logo or text.
+            </p>
+          </div>
+        </div>
+        <h3>In scope for the MVP</h3>
+        <ul>
+          <li>Marketing site: home, features, pricing, docs, login and signup</li>
+          <li>Accounts: sign up, email verification, login, password reset</li>
+          <li>Link shortening with custom back-halves</li>
+          <li>QR codes for each link</li>
+          <li>Click analytics: time series, country, device, referrer</li>
+          <li>Free and paid plans with limits enforced</li>
+          <li>Stripe billing in test mode</li>
+          <li>Admin dashboard: users, links, plans, suspend and restore, audit log</li>
+        </ul>
+        <h3>Out of scope for the MVP</h3>
+        <ul>
+          <li>
+            Link-in-bio pages, team workspaces, bulk CSV import, custom domains, public API keys,
+            mobile apps
+          </li>
+        </ul>
+      </section>
+
+      <section id="personas">
+        <h2>2. Personas</h2>
+        <p class="lead">Four types of people use the product.</p>
+        <div class="grid">
+          <div class="card">
+            <h4>Visitor</h4>
+            <p>Opens a short link or reads the marketing site. Has no account.</p>
+          </div>
+          <div class="card">
+            <h4>Free user</h4>
+            <p>Creates a few links and QR codes, sees basic analytics. Limits apply.</p>
+          </div>
+          <div class="card">
+            <h4>Paid user</h4>
+            <p>
+              Needs more links, longer analytics history, and no branding limits. Pays monthly or
+              yearly.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Admin</h4>
+            <p>
+              Runs the platform. Moderates abuse, manages plans and users, and reads the audit log.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>3. Feature inventory</h2>
+        <p class="lead">
+          Each feature we are cloning, its Atlinky name, and the phase where it lands.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature (Bitly-style)</th>
+                <th>Atlinky name</th>
+                <th>What it does</th>
+                <th>Phase</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Link shortening</td>
+                <td>Shorten</td>
+                <td>Turns a long URL into a short one</td>
+                <td><span class="tag">2</span></td>
+              </tr>
+              <tr>
+                <td>Custom back-halves</td>
+                <td>Custom alias</td>
+                <td>Lets the user pick the end of the short link</td>
+                <td><span class="tag">2</span></td>
+              </tr>
+              <tr>
+                <td>Redirect service</td>
+                <td>Fast redirect</td>
+                <td>Sends visitors to the target, cached in Redis</td>
+                <td><span class="tag">3</span></td>
+              </tr>
+              <tr>
+                <td>QR codes</td>
+                <td>QR studio</td>
+                <td>Creates a QR code for any short link, downloadable as PNG or SVG</td>
+                <td><span class="tag">3</span></td>
+              </tr>
+              <tr>
+                <td>Click analytics</td>
+                <td>Insights</td>
+                <td>Clicks over time, country, device, referrer</td>
+                <td><span class="tag">3</span></td>
+              </tr>
+              <tr>
+                <td>Plans and limits</td>
+                <td>Plans</td>
+                <td>Free and paid tiers with link, analytics, and history limits</td>
+                <td><span class="tag">4</span></td>
+              </tr>
+              <tr>
+                <td>Billing</td>
+                <td>Billing</td>
+                <td>Upgrade and downgrade via Stripe (test mode)</td>
+                <td><span class="tag">4</span></td>
+              </tr>
+              <tr>
+                <td>Admin console</td>
+                <td>Control room</td>
+                <td>Users, links, plans, suspend and restore, audit log</td>
+                <td><span class="tag">5</span></td>
+              </tr>
+              <tr>
+                <td>Abuse reporting</td>
+                <td>Report link</td>
+                <td>Visitors report a link, admins review it</td>
+                <td><span class="tag">5</span></td>
+              </tr>
+              <tr>
+                <td>Hardening</td>
+                <td>Safety</td>
+                <td>Rate limits, validation, security headers, error pages</td>
+                <td><span class="tag">6</span></td>
+              </tr>
+              <tr>
+                <td>Link-in-bio pages</td>
+                <td>Bio pages</td>
+                <td>A landing page with several links</td>
+                <td><span class="tag later">Later</span></td>
+              </tr>
+              <tr>
+                <td>Team workspaces</td>
+                <td>Teams</td>
+                <td>Shared links and roles inside one account</td>
+                <td><span class="tag later">Later</span></td>
+              </tr>
+              <tr>
+                <td>Custom domains</td>
+                <td>Own domain</td>
+                <td>Short links on the user's own domain</td>
+                <td><span class="tag later">Later</span></td>
+              </tr>
+              <tr>
+                <td>Public API keys</td>
+                <td>Developer API</td>
+                <td>Create links from code</td>
+                <td><span class="tag later">Later</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ux">
+        <h2>4. UX: flows and wireframes</h2>
+        <p class="lead">The main journeys, written as steps.</p>
+
+        <h3>Flow A: shorten a link (visitor to free user)</h3>
+        <div class="flow">
+          <span>Home</span><i>&rarr;</i><span>Paste URL</span><i>&rarr;</i
+          ><span>Optional alias</span><i>&rarr;</i><span>Sign up if needed</span><i>&rarr;</i
+          ><span>Short link + QR shown</span>
+        </div>
+
+        <h3>Flow B: view analytics</h3>
+        <div class="flow">
+          <span>Dashboard</span><i>&rarr;</i><span>Select link</span><i>&rarr;</i
+          ><span>Insights (chart, countries, devices)</span><i>&rarr;</i><span>Date range</span>
+        </div>
+
+        <h3>Flow C: upgrade to paid</h3>
+        <div class="flow">
+          <span>Limit reached banner</span><i>&rarr;</i><span>Pricing</span><i>&rarr;</i
+          ><span>Stripe checkout (test)</span><i>&rarr;</i><span>Plan updated, limits raised</span>
+        </div>
+
+        <h3>Flow D: admin suspends a user</h3>
+        <div class="flow">
+          <span>Admin: Users</span><i>&rarr;</i><span>Search user</span><i>&rarr;</i
+          ><span>Suspend (reason)</span><i>&rarr;</i><span>Audit log entry</span>
+        </div>
+
+        <h3>Page list (wireframe notes)</h3>
+        <div class="grid">
+          <div class="card">
+            <h4>Home</h4>
+            <p>
+              Hero with a URL input, three feature cards, a short QR demo, pricing teaser, footer.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Pricing</h4>
+            <p>Free, Paid monthly, Paid yearly. Feature table. FAQ.</p>
+          </div>
+          <div class="card">
+            <h4>Login / Signup</h4>
+            <p>Simple forms. Password reset link. Error messages inline.</p>
+          </div>
+          <div class="card">
+            <h4>Dashboard (user)</h4>
+            <p>Links table with search, a create-link panel, usage meter for the plan.</p>
+          </div>
+          <div class="card">
+            <h4>Link detail</h4>
+            <p>Short link, copy button, QR, analytics panel with date filter.</p>
+          </div>
+          <div class="card">
+            <h4>Settings and billing</h4>
+            <p>Profile, password, current plan, invoices, cancel or change plan.</p>
+          </div>
+          <div class="card">
+            <h4>Admin</h4>
+            <p>
+              Side menu: Overview, Users, Links, Plans, Reports, Audit log. Tables with filters.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Error pages</h4>
+            <p>404, expired or disabled link, server error. Friendly copy, one clear action.</p>
+          </div>
+        </div>
+        <p class="note">
+          Design rules: mobile first, 16 px side padding, no horizontal scroll at 375 px, colour
+          contrast at least WCAG AA, keyboard-usable forms.
+        </p>
+      </section>
+
+      <section id="surfaces">
+        <h2>5. Surfaces</h2>
+        <div class="grid">
+          <div class="card">
+            <h4>Public site</h4>
+            <ul>
+              <li>Home, features, pricing, docs</li>
+              <li>Login, signup, verify email, reset password</li>
+              <li>Visitor short-link redirect</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>User app (free and paid)</h4>
+            <ul>
+              <li>Dashboard and links</li>
+              <li>QR codes and analytics</li>
+              <li>Settings and billing</li>
+              <li>Plan-based limits shown in the UI</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Admin dashboard</h4>
+            <ul>
+              <li>Users (search, suspend, restore)</li>
+              <li>Links and abuse reports</li>
+              <li>Plans and limits</li>
+              <li>Audit log and basic metrics</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <h2>6. Architecture</h2>
+        <p class="lead">A monorepo with four apps and one shared package.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Part</th>
+                <th>Technology</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>apps/web</code></td>
+                <td>Next.js (React, TypeScript)</td>
+                <td>Public site, user app, admin dashboard</td>
+              </tr>
+              <tr>
+                <td><code>apps/api</code></td>
+                <td>NestJS (Node.js, TypeScript)</td>
+                <td>REST API: auth, links, QR, analytics, billing, admin</td>
+              </tr>
+              <tr>
+                <td><code>apps/worker</code></td>
+                <td>Node.js job runner</td>
+                <td>Processes click events into analytics rows, sends emails</td>
+              </tr>
+              <tr>
+                <td><code>packages/shared</code></td>
+                <td>TypeScript + Zod</td>
+                <td>Shared types and validation rules</td>
+              </tr>
+              <tr>
+                <td>Database</td>
+                <td>PostgreSQL</td>
+                <td>Users, links, clicks, plans, audit log</td>
+              </tr>
+              <tr>
+                <td>Cache and queue</td>
+                <td>Redis</td>
+                <td>Redirect cache, rate limits, job queue</td>
+              </tr>
+              <tr>
+                <td>Payments</td>
+                <td>Stripe (test mode)</td>
+                <td>Subscriptions and webhooks</td>
+              </tr>
+              <tr>
+                <td>Email</td>
+                <td>SMTP or Resend</td>
+                <td>Verification and password reset (chosen in Phase 2)</td>
+              </tr>
+              <tr>
+                <td>Deploy</td>
+                <td>Docker images on Coolify, Hostinger VPS (Ubuntu)</td>
+                <td>Runs all services with HTTPS</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Redirect path</h3>
+        <div class="flow">
+          <span>Visitor hits /abc</span><i>&rarr;</i><span>Redis cache hit?</span><i>&rarr;</i
+          ><span>Yes: 301/302 to target</span>
+        </div>
+        <div class="flow">
+          <span>No: read Postgres</span><i>&rarr;</i><span>Fill cache</span><i>&rarr;</i
+          ><span>Redirect and queue click event</span><i>&rarr;</i
+          ><span>Worker writes analytics</span>
+        </div>
+      </section>
+
+      <section id="data">
+        <h2>7. Data model</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Table</th>
+                <th>Key fields</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>users</td>
+                <td>id, email, password_hash, role, status, created_at</td>
+                <td>role: user or admin. status: active or suspended.</td>
+              </tr>
+              <tr>
+                <td>plans</td>
+                <td>id, name, link_limit, history_days, price_monthly, price_yearly</td>
+                <td>Free, Paid. Editable by admin.</td>
+              </tr>
+              <tr>
+                <td>subscriptions</td>
+                <td>id, user_id, plan_id, stripe_customer_id, status, period_end</td>
+                <td>Updated by Stripe webhooks.</td>
+              </tr>
+              <tr>
+                <td>links</td>
+                <td>id, user_id, slug, target_url, title, status, created_at</td>
+                <td>slug is unique. status: active, disabled, flagged.</td>
+              </tr>
+              <tr>
+                <td>clicks</td>
+                <td>id, link_id, occurred_at, country, device, referrer</td>
+                <td>Written by the worker. Partitioned by month later.</td>
+              </tr>
+              <tr>
+                <td>qr_codes</td>
+                <td>id, link_id, format, style_json</td>
+                <td>Generated on demand, cached.</td>
+              </tr>
+              <tr>
+                <td>abuse_reports</td>
+                <td>id, link_id, reason, status, reviewed_by</td>
+                <td>Reviewed by admins.</td>
+              </tr>
+              <tr>
+                <td>audit_logs</td>
+                <td>id, actor_id, action, target_type, target_id, created_at</td>
+                <td>Every admin action is written here.</td>
+              </tr>
+              <tr>
+                <td>api_keys</td>
+                <td>id, user_id, hashed_key</td>
+                <td>Table created in Phase 6 for the schema. Used after the MVP.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>8. Phase plan</h2>
+        <p class="lead">Each phase ends with a checkpoint. We move on only after you approve it.</p>
+
+        <div class="phase">
+          <div class="num">0</div>
+          <div>
+            <h4>Foundation</h4>
+            <p>
+              Monorepo layout, pnpm workspaces, lint and format, test setup, Docker Compose for
+              Postgres and Redis, env template.
+            </p>
+            <p>
+              <strong>Done when:</strong> <code>docker compose up</code> starts Postgres and Redis
+              and a health check passes.
+            </p>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="num">1</div>
+          <div>
+            <h4>Public marketing site</h4>
+            <p>Home, features, pricing, docs. Atlinky branding. Responsive and accessible.</p>
+            <p>
+              <strong>Done when:</strong> Lighthouse mobile score of 90 or more on the home page.
+            </p>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="num">2</div>
+          <div>
+            <h4>Accounts and link creation</h4>
+            <p>
+              Signup, email verification, login, password reset. Free-user dashboard. Shorten links
+              and custom back-halves.
+            </p>
+            <p><strong>Done when:</strong> A free user signs up, creates a link, and opens it.</p>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="num">3</div>
+          <div>
+            <h4>Redirects, QR codes and analytics</h4>
+            <p>
+              Redis-cached redirects, QR code generation (PNG and SVG), click tracking by worker,
+              analytics charts.
+            </p>
+            <p>
+              <strong>Done when:</strong> Redirect p95 is under 50 ms locally, and the chart matches
+              seeded click data.
+            </p>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="num">4</div>
+          <div>
+            <h4>Plans and billing</h4>
+            <p>
+              Plan limits enforced in the API and UI. Stripe checkout and webhooks in test mode.
+              Upgrade and downgrade.
+            </p>
+            <p>
+              <strong>Done when:</strong> A test upgrade changes the plan and raises the limits.
+            </p>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="num">5</div>
+          <div>
+            <h4>Admin dashboard</h4>
+            <p>
+              Users, links, plans, abuse reports, suspend and restore, audit log, basic metrics.
+            </p>
+            <p>
+              <strong>Done when:</strong> An admin suspends a user and the audit log records it.
+            </p>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="num">6</div>
+          <div>
+            <h4>Hardening and tests</h4>
+            <p>
+              Rate limits, input validation, security headers, error pages, unit, API and end-to-end
+              tests, README and docs.
+            </p>
+            <p>
+              <strong>Done when:</strong> Test suite passes and the security checklist is complete.
+            </p>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="num">7</div>
+          <div>
+            <h4>Git repository</h4>
+            <p>
+              Initialise the repo, commit each phase with clear messages, push to the remote.
+              Secrets stay out of git.
+            </p>
+            <p><strong>Done when:</strong> The remote holds all phases.</p>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="num">8</div>
+          <div>
+            <h4>Deploy to Hostinger VPS with Coolify</h4>
+            <p>
+              Ubuntu VPS, Coolify install, domain and TLS, deploy from git, database backups, basic
+              uptime monitoring.
+            </p>
+            <p>
+              <strong>Done when:</strong> The public HTTPS URL works and a deploy from git succeeds.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="approach">
+        <h2>9. Build approach</h2>
+        <div class="grid">
+          <div class="card">
+            <h4>One phase at a time</h4>
+            <p>Build, test locally, check the acceptance criteria, then start the next phase.</p>
+          </div>
+          <div class="card">
+            <h4>Testing</h4>
+            <p>
+              Vitest or Jest for unit tests, Supertest for the API, Playwright for end-to-end flows.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Secrets</h4>
+            <p>
+              Kept in <code>.env</code> files that are not committed.
+              <code>.env.example</code> lists the required keys.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Git timing</h4>
+            <p>No git repo until Phase 7, as agreed. Phases 0 to 6 live in the project folder.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="risks">
+        <h2>10. Risks and mitigations</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Risk</th>
+                <th>Impact</th>
+                <th>Mitigation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Slow redirects</td>
+                <td>High</td>
+                <td>Redis cache for hot slugs. Load test in Phase 3.</td>
+              </tr>
+              <tr>
+                <td>Phishing or abusive links</td>
+                <td>High</td>
+                <td>Blocklist on submit, abuse report flow, admin suspend, rate limits.</td>
+              </tr>
+              <tr>
+                <td>Payment handling</td>
+                <td>High</td>
+                <td>Stripe handles card data. We store only customer and subscription IDs.</td>
+              </tr>
+              <tr>
+                <td>Trademark or copyright issues</td>
+                <td>High</td>
+                <td>Original brand, logo and copy. No Bitly assets.</td>
+              </tr>
+              <tr>
+                <td>Scope creep</td>
+                <td>Medium</td>
+                <td>Out-of-scope list is fixed. New ideas go to the later list.</td>
+              </tr>
+              <tr>
+                <td>VPS sizing and backups</td>
+                <td>Medium</td>
+                <td>Start small, daily database backups, restore test before launch.</td>
+              </tr>
+              <tr>
+                <td>Secrets leaked to git</td>
+                <td>High</td>
+                <td>.gitignore for env files, secret scan before the first push.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="acceptance">
+        <h2>11. Acceptance criteria (MVP)</h2>
+        <ul>
+          <li>A visitor can open the site, read pricing, and sign up.</li>
+          <li>A user can shorten a link, set a custom alias, and get a QR code.</li>
+          <li>Click counts and charts update after visits.</li>
+          <li>Free limits are enforced, and a paid upgrade raises them.</li>
+          <li>An admin can suspend a user, and the audit log shows it.</li>
+          <li>The site works at 375 px width without horizontal scroll.</li>
+          <li>The full test suite passes before the git push.</li>
+          <li>The app is reachable over HTTPS on the Hostinger VPS.</li>
+        </ul>
+        <p class="note">
+          Items to confirm before launch: the Atlinky domain name, the email provider, and Stripe
+          live-mode keys. Live keys are added only at deploy time.
+        </p>
+      </section>
+
+      <section id="glossary">
+        <h2>12. Glossary</h2>
+        <div class="grid">
+          <div class="card">
+            <h4>Slug</h4>
+            <p>
+              The short part of a link, such as <code>/launch</code> in
+              <code>atlinky.example/launch</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Back-half</h4>
+            <p>Another name for the slug. A custom back-half is one the user picks.</p>
+          </div>
+          <div class="card">
+            <h4>Redirect</h4>
+            <p>The step that sends a visitor from a short link to the target URL.</p>
+          </div>
+          <div class="card">
+            <h4>Coolify</h4>
+            <p>A self-hosted tool that deploys Docker apps to your own server.</p>
+          </div>
+          <div class="card">
+            <h4>Webhook</h4>
+            <p>A message Stripe sends to our API when a payment or subscription changes.</p>
+          </div>
+          <div class="card">
+            <h4>Audit log</h4>
+            <p>A record of admin actions: who did what, to whom, and when.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>Atlinky project plan. Phase 0 begins after your approval. No code has been written yet.</p>
+    </footer>
+  </body>
+</html>
