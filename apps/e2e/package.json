@@ -1,0 +1,17 @@
+{
+  "name": "@atlinky/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "e2e": "playwright test",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1",
+    "@types/node": "^22",
+    "@types/pg": "8.23.1",
+    "ioredis": "5.11.1",
+    "pg": "8.23.1",
+    "typescript": "^5"
+  }
+}
